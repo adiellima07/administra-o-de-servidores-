@@ -1,0 +1,397 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* BODY - AJUSTE PARA COBRIR TODO O FUNDO */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--cor-principal);
+    /* Alterado de #f4f4f4 para preto */
+    color: #333;
+    /* Mantido o padrão para seções brancas */
+    line-height: 1.6;
+}
+
+/* Garante que o corpo e o HTML ocupem a altura mínima total */
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* VARIÁVEIS */
+:root {
+    --cor-principal: #1a1a1a;
+    --cor-secundaria: #a0744c;
+    --cor-acento: #e6e6e6;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- HERO CORRIGIDO: SEM MARGENS SUPERIORES/INFERIORES --- */
+#hero {
+    /* Garante que o fundo ocupe toda a área e fixe */
+    background: var(--cor-principal) url('https://picsum.photos/id/1010/1600/900') center/cover no-repeat fixed;
+    background-size: cover;
+    color: var(--cor-acento);
+
+    /* REMOVE O PADDING VERTICAL QUE CRIAVA O ESPAÇO VISÍVEL */
+    padding: 0;
+    /* Zera padding no elemento principal */
+    margin: 0;
+    /* Zera margem no elemento principal */
+
+    text-align: center;
+    position: relative;
+
+    min-height: 60vh;
+    /* Mantém a altura mínima da seção */
+    display: flex;
+    align-items: center;
+    /* Centraliza verticalmente o conteúdo */
+    justify-content: center;
+    /* Centraliza horizontalmente o conteúdo */
+
+    width: 100%;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+#hero .container {
+    position: relative;
+    z-index: 2;
+    /* Aqui o padding de 20px é mantido para dar respiro ao texto interno */
+    padding: 100px 20px;
+    /* Adiciona padding interno para o conteúdo, não para o HERO */
+}
+
+h1 {
+    font-size: 3.5em;
+    color: var(--cor-secundaria);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+.slogan {
+    font-style: italic;
+    color: var(--cor-acento);
+    margin: 15px 0 30px;
+}
+
+/* BOTÃO CTA */
+.btn-cta {
+    display: inline-block;
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #c09765;
+    transform: translateY(-3px);
+}
+
+/* SEÇÕES */
+section {
+    padding: 80px 0;
+    text-align: center;
+    margin: 0;
+    /* Garante que as seções não tenham margens */
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 2em;
+    color: var(--cor-principal);
+}
+
+/* SEÇÕES AJUSTADAS - REMOÇÃO DAS BORDAS INFERIORES */
+#servicos,
+#precos,
+#diferenciais {
+    background: #fff;
+    border-bottom: none;
+    /* Removida a borda inferior */
+}
+
+/* SERVIÇOS E DIFERENCIAIS */
+.servicos-lista-texto p,
+.valor-items p {
+    margin: 15px auto;
+    max-width: 600px;
+    font-size: 1.1em;
+}
+
+.valor-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.valor-items p {
+    background-color: var(--cor-acento);
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1 1 45%;
+    min-width: 250px;
+    text-align: center;
+}
+
+/* TABELA */
+#precos table {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#precos th,
+#precos td {
+    padding: 15px;
+    border: 1px solid #ccc;
+}
+
+#precos th {
+    background: var(--cor-principal);
+    color: white;
+}
+
+/* PORTFÓLIO / GALERIA - NOVOS ESTILOS */
+#galeria {
+    background-color: var(--cor-acento);
+}
+
+.portifolio-descricao {
+    margin-bottom: 40px;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.portfolio-item {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.portfolio-item p {
+    padding: 15px 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--cor-principal);
+    background-color: #fff;
+    margin: 0;
+}
+/* FIM DOS NOVOS ESTILOS DE GALERIA */
+
+
+/* FOOTER E CONTATO */
+#contato {
+    background: var(--cor-principal);
+    color: var(--cor-acento);
+    padding: 60px 0 20px;
+    border: none;
+    margin: 0;
+    /* Remove margem do rodapé */
+}
+
+#contato h2 {
+    color: white;
+    text-align: center;
+}
+
+#contato h3 {
+    margin-top: 20px;
+    color: var(--cor-secundaria);
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.contato-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 60px;
+    text-align: left;
+    margin-top: 40px;
+}
+
+.localizacao {
+    flex: 2;
+    min-width: 300px;
+}
+
+.dados-contato {
+    flex: 1;
+    min-width: 250px;
+    padding: 20px;
+    background-color: rgba(26, 26, 26, 0.5);
+    border-radius: 8px;
+    align-self: flex-start;
+}
+
+.dados-contato p {
+    margin: 10px 0;
+}
+
+.dados-contato a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.dados-contato a:hover {
+    color: #fff;
+}
+
+/* MAPA */
+#mapa-localizacao {
+    height: 350px;
+    width: 100%;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+.direitos {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: none;
+    font-size: 0.9em;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2em;
+    }
+
+    #hero {
+        padding: 0;
+        /* Zero padding em mobile também */
+    }
+
+    /* Aumenta um pouco o padding interno no mobile para o conteúdo não ficar colado */
+    #hero .container {
+        padding: 60px 20px;
+    }
+
+    #precos table {
+        width: 100%;
+    }
+
+    .contato-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .localizacao p {
+        text-align: center;
+    }
+
+    .dados-contato {
+        text-align: center;
+        align-self: center;
+        width: 90%;
+    }
+
+    .localizacao,
+    .dados-contato {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .valor-items p {
+        flex: 1 1 100%;
+    }
+    
+    /* Ajuste para o Portfólio em telas menores */
+    .portfolio-grid {
+        gap: 20px;
+    }
+    
+    .portfolio-item img {
+        height: 250px;
+    }
+}
+
+/* --- CORREÇÃO FINAL EXTREMA: REMOÇÃO TOTAL DA BORDA DE FOCO --- */
+:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+a:focus,
+a:active,
+button:focus,
+button:active,
+.btn-cta:focus,
+.btn-cta:active {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-cta {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.3s ease;
+}
+
+.btn-cta:focus,
+.btn-cta:active {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
